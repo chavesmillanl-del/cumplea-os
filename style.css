@@ -1,0 +1,281 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    overflow:hidden;
+    color:white;
+    background:linear-gradient(135deg,#16213e,#1a1a40,#0f3460);
+}
+
+.stars{
+    position:fixed;
+    inset:0;
+    background-image:radial-gradient(white 2px,transparent 2px);
+    background-size:120px 120px;
+    opacity:.3;
+}
+
+.screen{
+    width:100vw;
+    height:100vh;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:20px;
+}
+
+.screen.active{
+    display:flex;
+}
+
+.card{
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(12px);
+    padding:40px;
+    border-radius:30px;
+    width:min(90%,800px);
+}
+
+.large{
+    width:min(95%,900px);
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+h2{
+    margin-bottom:20px;
+}
+
+p{
+    font-size:1.2rem;
+    line-height:1.7;
+    margin:15px 0;
+}
+
+button{
+    margin-top:25px;
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    background:white;
+    color:#0f3460;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.3s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+}
+
+button:disabled{
+    opacity:.5;
+}
+
+/* GLOBOS */
+
+.balloons{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.balloon{
+    position:absolute;
+    width:80px;
+    height:100px;
+    border-radius:50%;
+    animation:float 12s linear infinite;
+}
+
+.balloon::after{
+    content:"";
+    position:absolute;
+    width:2px;
+    height:70px;
+    background:white;
+    top:100px;
+    left:39px;
+}
+
+.b1{left:5%;background:#ff6b6b;}
+.b2{left:25%;background:#ffd93d;}
+.b3{left:50%;background:#6bcB77;}
+.b4{left:75%;background:#4d96ff;}
+.b5{left:90%;background:#ff9ff3;}
+
+@keyframes float{
+    from{transform:translateY(120vh);}
+    to{transform:translateY(-200px);}
+}
+
+/* CONSTRUCCIÓN */
+
+#cakeContainer{
+    width:320px;
+    height:280px;
+    position:relative;
+    margin:30px auto;
+}
+
+.cake-part{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    opacity:0;
+}
+
+#base{
+    width:260px;
+    height:80px;
+    background:#f4a261;
+    bottom:0;
+    border-radius:20px;
+}
+
+#middle{
+    width:210px;
+    height:70px;
+    background:#e76f51;
+    bottom:75px;
+    border-radius:18px;
+}
+
+#top{
+    width:160px;
+    height:60px;
+    background:#ffcab1;
+    bottom:140px;
+    border-radius:16px;
+}
+
+#icing{
+    width:170px;
+    height:15px;
+    background:white;
+    bottom:190px;
+    border-radius:20px;
+}
+
+/* PASTEL FINAL */
+
+#finalCake{
+    width:420px;
+    height:320px;
+    position:relative;
+    margin:auto;
+}
+
+.cake-layer{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+.bottom{
+    width:280px;
+    height:90px;
+    bottom:0;
+    background:#f4a261;
+    border-radius:20px;
+}
+
+.middle{
+    width:220px;
+    height:75px;
+    bottom:85px;
+    background:#e76f51;
+    border-radius:18px;
+}
+
+.top{
+    width:160px;
+    height:65px;
+    bottom:155px;
+    background:#ffcab1;
+    border-radius:16px;
+    overflow:hidden;
+}
+
+.top::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:14px;
+    background:white;
+}
+
+.candle{
+    position:absolute;
+    width:12px;
+    height:50px;
+    background:white;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.candle::before{
+    content:"";
+    position:absolute;
+    width:14px;
+    height:22px;
+    background:orange;
+    top:-18px;
+    left:-1px;
+    border-radius:50%;
+    box-shadow:0 0 15px gold;
+    animation:flicker .8s infinite alternate;
+}
+
+.candle1{left:185px;top:75px;}
+.candle2{left:204px;top:75px;}
+.candle3{left:223px;top:75px;}
+
+.candle.active{
+    filter:drop-shadow(0 0 20px gold);
+}
+
+.candle.blown::before{
+    opacity:0;
+}
+
+@keyframes flicker{
+    from{transform:scale(1);}
+    to{transform:scale(1.15);}
+}
+
+#wishMessage{
+    margin-top:25px;
+    min-height:120px;
+    background:rgba(255,255,255,.05);
+    border-radius:20px;
+    padding:20px;
+    line-height:1.8;
+}
+
+.fadeIn{
+    animation:dropCake 1s forwards;
+}
+
+@keyframes dropCake{
+    from{
+        opacity:0;
+        transform:translateX(-50%) translateY(-120px);
+    }
+    to{
+        opacity:1;
+        transform:translateX(-50%) translateY(0);
+    }
+}
